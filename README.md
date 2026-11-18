@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.6-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/released-nov%2010%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
+<img src="https://img.shields.io/badge/version-1.1.7-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/released-nov%2018%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=downloads" alt="downloads">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,18 +124,42 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 
 <p align="center"><img src="assets/en/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.6</strong> — November 10, 2026</p>
+<p><strong>1.1.7</strong> — November 18, 2026</p>
 
 <p align="center"><img src="assets/en/improvements.png" width="100%" alt="IMPROVEMENTS"></p>
 
+<ul>
+<li>**Industry › Plan**: pick an item and a quantity, and EveMirage lays out the whole chain (copying, invention, reactions, manufacturing) with times, costs, purchases and what is missing, starting from your blueprints. Plans are kept, and "Copy Multibuy" puts the shopping list in the game's format.</li>
+<li>**Industry › Orders**: an order book with due dates, prices, history and late orders in red.</li>
+<li>**Honest numbers**: Production and Research say whether each cost is complete, estimated or partial, and what it lacks. An unknown price no longer counts as 0 ISK.</li>
+<li>**Corporation killboard** over 1, 3, 7 days or 1 month.</li>
+<li>**Local history**: EveMirage keeps on your PC what it already reads from ESI (jobs, wallet, blueprints, skills, locations), with no extra call.</li>
+<li>**Encrypted backups** with a passphrase, and a **shared vault** across your PCs.</li>
+<li>**ESI logins protected by Windows**, no reconnection needed.</li>
+<li>**Missions**: standings and next storyline banner, clearer mission sheets.</li>
+<li>Visual improvements.</li>
+</ul>
+
+<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
+
+<ul>
+<li>**Blueprint copy and invention cost**: copying was overestimated about 45 times, and invention started from the datacores' value. Both now follow CCP's rules. These costs stay marked "estimated" until they have been compared with the client.</li>
+<li>Missions and Mining usable offline; the mission filter searches names only.</li>
+<li>Agents that cannot be found in their station removed from the lists.</li>
+<li>Safer sync and backup after a crash or a partial error.</li>
+<li>Lighter install; no token in the error log.</li>
+<li>Several mission sheets corrected.</li>
+</ul>
+
+<details>
+<summary>The last 5 previous versions</summary>
+
+<p><strong>1.1.6</strong> — November 10, 2026</p>
 <ul>
 <li>Corporation journal: every arrival and departure in the corporation is recorded, whether the member uses EveMirage or not</li>
 <li>A new member appears on their real corporation join date</li>
 <li>New read-only ESI permission (member list): a window offers to reconnect your characters at first launch</li>
 </ul>
-
-<details>
-<summary>The last 5 previous versions</summary>
 
 <p><strong>1.1.5</strong> — November 10, 2026</p>
 <ul>
@@ -168,15 +192,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>Clearer accelerators and character cards (Ω and α)</li>
 <li>Faster launch, prices refreshed in the background with their progress next to the Price button</li>
 <li>Pick a character without following it, "Restart" from the notification area, smoother typing in PvE Missions</li>
-</ul>
-
-<p><strong>1.1.2</strong> — November 8, 2026</p>
-<ul>
-<li>Dashboard: 1 d / 7 d / 30 d period selector for all activities (remembered between launches)</li>
-<li>Dashboard: new Standings card, rises and falls like a stock ticker</li>
-<li>Prices refresh in the background at launch, with an indicator at the bottom of the window</li>
-<li>Faster launch and dashboard</li>
-<li>Favorite corporations: standings values show as soon as the page opens, with no wait</li>
 </ul>
 </details>
 

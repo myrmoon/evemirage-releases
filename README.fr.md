@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.6-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/publi%C3%A9e-10%20nov.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
+<img src="https://img.shields.io/badge/version-1.1.7-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/publi%C3%A9e-18%20nov.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=t%C3%A9l%C3%A9chargements" alt="téléchargements">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,18 +124,42 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 
 <p align="center"><img src="assets/fr/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.6</strong> — 10 novembre 2026</p>
+<p><strong>1.1.7</strong> — 18 novembre 2026</p>
 
 <p align="center"><img src="assets/fr/improvements.png" width="100%" alt="AMÉLIORATIONS"></p>
 
+<ul>
+<li>**Industrie › Plan** : choisis un objet et une quantité, EveMirage déroule toute la chaîne (copie, invention, réactions, fabrication) avec durées, coûts, achats et ce qui manque ; il part de tes blueprints. Les plans se conservent, et « Copier Multibuy » met la liste d'achats au format du jeu.</li>
+<li>**Industrie › Commandes** : un carnet de commandes avec échéances, prix, historique et retards en rouge.</li>
+<li>**Des chiffres honnêtes** : Production et Recherche disent si chaque coût est complet, estimé ou partiel, et ce qui lui manque. Un prix inconnu ne compte plus pour 0 ISK.</li>
+<li>**Killboard de la corporation** sur 1, 3, 7 jours ou 1 mois.</li>
+<li>**Historique local** : EveMirage garde sur ton PC ce qu'il lit déjà à l'ESI (jobs, portefeuille, blueprints, compétences, lieux), sans appel de plus.</li>
+<li>**Sauvegardes chiffrées** par phrase secrète, et **coffre partagé** entre tes PC.</li>
+<li>**Connexions ESI protégées par Windows**, sans reconnexion.</li>
+<li>**Missions** : bandeau des standings et de la prochaine storyline, fiches plus lisibles.</li>
+<li>Améliorations visuelles.</li>
+</ul>
+
+<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
+
+<ul>
+<li>**Coût de la copie et de l'invention** : la copie était surestimée d'environ 45 fois, et l'invention partait de la valeur des datacores. Les deux suivent maintenant les règles de CCP. Ces coûts restent marqués « estimés » tant qu'ils n'ont pas été comparés au client.</li>
+<li>Missions et Mining utilisables hors ligne, filtre des missions sur leur seul nom.</li>
+<li>Agents introuvables en station retirés des listes.</li>
+<li>Synchronisation et sauvegarde plus sûres après un plantage ou une erreur partielle.</li>
+<li>Installation plus légère ; aucun jeton dans le journal des erreurs.</li>
+<li>Corrections de plusieurs fiches de missions.</li>
+</ul>
+
+<details>
+<summary>Les 5 versions précédentes</summary>
+
+<p><strong>1.1.6</strong> — 10 novembre 2026</p>
 <ul>
 <li>Journal de la corporation : chaque arrivée et chaque départ de la corporation y est noté, que le membre utilise EveMirage ou non</li>
 <li>Un nouveau membre apparaît à sa vraie date d'entrée dans la corporation</li>
 <li>Nouveau droit ESI en lecture seule (liste des membres) : une fenêtre propose de reconnecter vos personnages au premier lancement</li>
 </ul>
-
-<details>
-<summary>Les 5 versions précédentes</summary>
 
 <p><strong>1.1.5</strong> — 10 novembre 2026</p>
 <ul>
@@ -168,15 +192,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>Accélérateurs et cartes des personnages plus lisibles (Ω et α)</li>
 <li>Lancement plus rapide, prix relus en fond avec leur avancement près du bouton Prix</li>
 <li>Choix d'un personnage sans suivi, « Redémarrer » depuis la zone de notification, saisie plus fluide dans Missions PvE</li>
-</ul>
-
-<p><strong>1.1.2</strong> — 8 novembre 2026</p>
-<ul>
-<li>Tableau de bord : choix de la période 1 j / 7 j / 30 j pour toutes les activités (gardé au relancement)</li>
-<li>Tableau de bord : nouvelle carte Standings, hausses et baisses façon bourse</li>
-<li>Les prix se relisent en fond au lancement, avec un indicateur au pied de la fenêtre</li>
-<li>Lancement et tableau de bord plus rapides</li>
-<li>Corporations favorites : les valeurs de standings s'affichent dès l'ouverture, sans attente</li>
 </ul>
 </details>
 
