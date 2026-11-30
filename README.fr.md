@@ -9,7 +9,7 @@
 
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.1.7-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/publi%C3%A9e-18%20nov.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
+<img src="https://img.shields.io/badge/publi%C3%A9e-30%20nov.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=t%C3%A9l%C3%A9chargements" alt="téléchargements">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,7 +124,7 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 
 <p align="center"><img src="assets/fr/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.7</strong> — 18 novembre 2026</p>
+<p><strong>1.1.7</strong> — 30 novembre 2026</p>
 
 <p align="center"><img src="assets/fr/improvements.png" width="100%" alt="AMÉLIORATIONS"></p>
 
@@ -137,7 +137,14 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Sauvegardes chiffrées** par phrase secrète, et **coffre partagé** entre tes PC.</li>
 <li>**Connexions ESI protégées par Windows**, sans reconnexion.</li>
 <li>**Missions** : bandeau des standings et de la prochaine storyline, fiches plus lisibles.</li>
-<li>Améliorations visuelles.</li>
+<li>**Industrie pratique** : le Plan tient compte de ton stock à portée et des composants que tu possèdes, peut porter plusieurs produits et permet de choisir un **système de fabrication distinct** de la station de marché pour l'indice de coût. « Que puis-je fabriquer ? » liste ce que tes blueprints permettent, avec les compétences qui manquent. Tes structures de fabrication s'enregistrent une fois pour toutes.</li>
+<li>**Jobs** : un tableau de bord des jobs en cours et de ceux à lancer. **Blueprints** : un tableau de bord, et une tuile pour les BPC de structure.</li>
+<li>**Combat › PvP (zKillboard)** : seul le personnage actif est lu par défaut à l'ouverture pour préserver ta confidentialité ; les autres personnages se complètent à la demande.</li>
+<li>**Tri de n'importe quelle colonne** en trois clics : croissant, décroissant, puis l'ordre d'origine.</li>
+<li>**Mode compact revu sur tout le logiciel** : plus de textes coupés ni de pages tronquées, les rangées passent à la ligne.</li>
+<li>**Tableau de bord** : un bandeau prévient d'un remap disponible dans les 7 jours.</li>
+<li>**Chargements visibles** : une page qui charge le dit, et changer de page n'attend plus la fin du chargement en cours.</li>
+<li>Améliorations visuelles, dont la barre de titre sombre sur toutes les fenêtres et une nouvelle icône pour Missions PvE.</li>
 </ul>
 
 <p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
@@ -148,7 +155,12 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>Agents introuvables en station retirés des listes.</li>
 <li>Synchronisation et sauvegarde plus sûres après un plantage ou une erreur partielle.</li>
 <li>Installation plus légère ; aucun jeton dans le journal des erreurs.</li>
-<li>Corrections de plusieurs fiches de missions.</li>
+<li>Corrections de plusieurs fiches de missions. Une mission sans relevé de terrain ne se dit plus « sans danger » : sa fiche dit que ses effets sont inconnus.</li>
+<li>La saisie qui se bloquait quelques secondes pendant un chargement, et l'erreur « '!carnethote_Busy' » en survolant le menu.</li>
+<li>La recherche du Plan trouve aussi les objets par leur nom anglais (« Shuttle »).</li>
+<li>**Démarrage sûr et résilience** : un fichier local (réglages, suivi, remaps, base SQLite) abîmé ou tronqué est mis de côté sans perte et signalé clairement au lieu d'empêcher l'ouverture d'EveMirage.</li>
+<li>**Sécurité et confidentialité renforcées** : métadonnées (EXIF) retirées des images envoyées au forum, contrôles renforcés sur les sauvegardes, le coffre et les imports, migration automatique des anciens jetons sous protection Windows, respect de la limite d'erreurs ESI.</li>
+<li>**Calculs et affichages plus justes** : réputations alignées sur la formule officielle EVE (Connections / Diplomacy), jour UTC en cours compté au prorata dans Mining et Gain, mention « (partiel) » et compte des types sans prix (dont les BPC) dans Assets, comparateur EFT compatible avec les noms d'objets à virgule, détection des trous de plus de 30 jours du portefeuille, horodatages cohérents au changement d'heure, et service de corporation optimisé et résilient aux pannes ESI.</li>
 </ul>
 
 <details>

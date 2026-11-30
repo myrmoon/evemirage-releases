@@ -9,7 +9,7 @@
 
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.1.7-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/released-nov%2018%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
+<img src="https://img.shields.io/badge/released-nov%2030%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=downloads" alt="downloads">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,7 +124,7 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 
 <p align="center"><img src="assets/en/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.7</strong> — November 18, 2026</p>
+<p><strong>1.1.7</strong> — November 30, 2026</p>
 
 <p align="center"><img src="assets/en/improvements.png" width="100%" alt="IMPROVEMENTS"></p>
 
@@ -137,7 +137,14 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Encrypted backups** with a passphrase, and a **shared vault** across your PCs.</li>
 <li>**ESI logins protected by Windows**, no reconnection needed.</li>
 <li>**Missions**: standings and next storyline banner, clearer mission sheets.</li>
-<li>Visual improvements.</li>
+<li>**Practical industry**: the Plan takes into account your stock within reach and the components you own, can hold several products, and lets you pick a **separate manufacturing system** from the market station for the System Cost Index. "What can I build?" lists what your blueprints allow, with the missing skills. Your manufacturing structures are saved once and for all.</li>
+<li>**Jobs**: a dashboard of running jobs and jobs to start. **Blueprints**: a dashboard, and a tile for structure BPCs.</li>
+<li>**Combat › PvP (zKillboard)**: only the active character is queried by default on opening for better privacy; other characters load on demand.</li>
+<li>**Sort any column** in three clicks: ascending, descending, then the original order.</li>
+<li>**Compact mode reworked across the whole app**: no more clipped text or cut-off pages, rows wrap.</li>
+<li>**Dashboard**: a banner warns of a remap available within 7 days.</li>
+<li>**Visible loading**: a page that is loading says so, and switching pages no longer waits for the current load.</li>
+<li>Visual improvements, including the dark title bar on every window and a new icon for PvE Missions.</li>
 </ul>
 
 <p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
@@ -148,7 +155,12 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>Agents that cannot be found in their station removed from the lists.</li>
 <li>Safer sync and backup after a crash or a partial error.</li>
 <li>Lighter install; no token in the error log.</li>
-<li>Several mission sheets corrected.</li>
+<li>Several mission sheets corrected. A mission with no field report is no longer described as "no danger": its sheet says its effects are unknown.</li>
+<li>Typing that froze for a few seconds during a load, and the "'!carnethote_Busy'" error when hovering the menu.</li>
+<li>The Plan search also finds items by their English name ("Shuttle").</li>
+<li>**Safe startup and resilience**: a corrupted or truncated local file (settings, tracking, remaps, SQLite database) is safely set aside and clearly reported instead of blocking EveMirage from starting.</li>
+<li>**Hardened security and privacy**: metadata (EXIF) stripped from images uploaded to the forum, stricter validation of backups, vault and imports, automatic Windows DPAPI migration of legacy tokens, and compliance with the ESI error limit.</li>
+<li>**More accurate calculations and displays**: standings aligned with the official EVE formula (Connections / Diplomacy), current UTC day prorated in Mining and Income, "(partial)" indicator and unpriced item count (including BPCs) in Assets, EFT comparator handling item names with commas, detection of 30+ day gaps in the wallet journal, DST-safe timestamps, and a faster, ESI-outage-resilient corporation service.</li>
 </ul>
 
 <details>
