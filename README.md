@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.7-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/released-nov%2030%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
+<img src="https://img.shields.io/badge/version-1.1.8-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/released-dec%201%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=downloads" alt="downloads">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,25 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 
 <p align="center"><img src="assets/en/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.7</strong> — November 30, 2026</p>
+<p><strong>1.1.8</strong> — December 1, 2026</p>
 
 <p align="center"><img src="assets/en/improvements.png" width="100%" alt="IMPROVEMENTS"></p>
 
+<ul>
+<li>**Navigation › Area Watch** (at the top of `Navigation`, before `Routes`): monitor PvP activity around your home areas at a glance.</li>
+<li>**2-second verdict** (`CALM` / `ACTIVE` / `HOT`) with clear factual reasons (miners/haulers hunted, repeated group activity, covert/bubbles/Black Ops) and **4 KPI tiles**.</li>
+<li>**Real 2D game map** (official F10 layout matching `Routes`, subtle galactic background, mouse-wheel zoom and `+`/`−` buttons, drag to pan, reset view, click a system to filter the killboard).</li>
+<li>**Multi-home areas (`0` to `10` jumps)**, one-click import from `Bases`, and **Wormhole support** (wormhole activity + manual open doors with 24 h expiry + optional tracking of your active `Cartography` map).</li>
+<li>**Per-system exclusions**: right-click directly on the 2D map (or use the `Systems` tab sorted by distance or alphabetically). Excluded systems appear greyed out with diagonal hatching on the map and are removed from the killboard, verdict and alerts.</li>
+<li>**Ship filters**: one-click families (**Mining** from Venture to Rorqual, **Transport / Hauler** including Upwell haulers, **Covert &amp; Recon**, **Subcap combat**, **Capitals**, **Capsules**, **Structures &amp; Deployables**) or fine selection by SDE groups and specific hulls (EN/FR); **Victim** only by default (`Victim | Attacker | Both`), `HS / LS / NS / WH` exclusions, **No NPC** enabled by default.</li>
+<li>**zKillboard-style area killboard**: 2-line rows (Time + ISK, System + Distance, ship icon + red **`+ Podkill`** badge with combined ISK value, Victim + Corporation, Final blow + Corporation), `1 h / 3 h / 24 h / 3 d / 7 d` windows, **`Auto-refresh`** every 3 min (enabled by default), and single-click anywhere on the row or ship icon to open the kill on zKillboard.</li>
+<li>**100% local real-time watch &amp; alerts**: zKillboard live feed filtered locally on your PC (your home areas are never sent to any third-party server), **Windows notifications with sound** (banner and sound can be toggled independently in settings, anti-spam grouping and `Mute 1 h`), and **Dashboard alert banner** shown at the very top above Remaps (`48 h` default, configurable, with `View` and `Seen` buttons).</li>
+</ul>
+
+<details>
+<summary>The last 5 previous versions</summary>
+
+<p><strong>1.1.7</strong> — November 30, 2026</p>
 <ul>
 <li>**Industry › Plan**: pick an item and a quantity, and EveMirage lays out the whole chain (copying, invention, reactions, manufacturing) with times, costs, purchases and what is missing, starting from your blueprints. Plans are kept, and "Copy Multibuy" puts the shopping list in the game's format.</li>
 <li>**Industry › Orders**: an order book with due dates, prices, history and late orders in red.</li>
@@ -145,11 +160,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Dashboard**: a banner warns of a remap available within 7 days.</li>
 <li>**Visible loading**: a page that is loading says so, and switching pages no longer waits for the current load.</li>
 <li>Visual improvements, including the dark title bar on every window and a new icon for PvE Missions.</li>
-</ul>
-
-<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
-
-<ul>
 <li>**Blueprint copy and invention cost**: copying was overestimated about 45 times, and invention started from the datacores' value. Both now follow CCP's rules. These costs stay marked "estimated" until they have been compared with the client.</li>
 <li>Missions and Mining usable offline; the mission filter searches names only.</li>
 <li>Agents that cannot be found in their station removed from the lists.</li>
@@ -162,9 +172,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Hardened security and privacy**: metadata (EXIF) stripped from images uploaded to the forum, stricter validation of backups, vault and imports, automatic Windows DPAPI migration of legacy tokens, and compliance with the ESI error limit.</li>
 <li>**More accurate calculations and displays**: standings aligned with the official EVE formula (Connections / Diplomacy), current UTC day prorated in Mining and Income, "(partial)" indicator and unpriced item count (including BPCs) in Assets, EFT comparator handling item names with commas, detection of 30+ day gaps in the wallet journal, DST-safe timestamps, and a faster, ESI-outage-resilient corporation service.</li>
 </ul>
-
-<details>
-<summary>The last 5 previous versions</summary>
 
 <p><strong>1.1.6</strong> — November 10, 2026</p>
 <ul>
@@ -196,14 +203,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <ul>
 <li>Larger, clearer Ω / α badge on character cards</li>
 <li>The left menu scrolls when a group opens in a short window: no more cut-off entries</li>
-</ul>
-
-<p><strong>1.1.3</strong> — November 8, 2026</p>
-<ul>
-<li>Standings as a market-style table: your favourite factions and corporations that moved, with their change over 24 h, 3 d, 7 d or 1 m</li>
-<li>Clearer accelerators and character cards (Ω and α)</li>
-<li>Faster launch, prices refreshed in the background with their progress next to the Price button</li>
-<li>Pick a character without following it, "Restart" from the notification area, smoother typing in PvE Missions</li>
 </ul>
 </details>
 

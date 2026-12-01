@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.7-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/publi%C3%A9e-30%20nov.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
+<img src="https://img.shields.io/badge/version-1.1.8-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/publi%C3%A9e-1%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=t%C3%A9l%C3%A9chargements" alt="téléchargements">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,25 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 
 <p align="center"><img src="assets/fr/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.7</strong> — 30 novembre 2026</p>
+<p><strong>1.1.8</strong> — 1 décembre 2026</p>
 
 <p align="center"><img src="assets/fr/improvements.png" width="100%" alt="AMÉLIORATIONS"></p>
 
+<ul>
+<li>**Navigation › Veille de zone** (en tête de `Navigation`, avant `Routes`) : surveille l'activité PvP autour de tes zones de vie en un coup d'œil.</li>
+<li>**Verdict 2 secondes** (`CALME` / `ACTIF` / `CHAUD`) accompagné de motifs factuels (chasse aux mineurs/transporteurs, groupe actif au même endroit, furtifs/bulles/Black Ops) et **4 tuiles KPI**.</li>
+<li>**Vraie carte 2D du jeu** (orientation F10 officielle identique à `Routes`, fond galactique discret, zoom molette et boutons `+`/`−`, glisser-déposer, `Recentrer`, clic = filtrer le killboard).</li>
+<li>**Zones multi-foyers (`0` à `10` sauts)**, import en un clic depuis `Bases`, et **support Wormhole** (activité du trou de ver + portes ouvertes manuelles avec expiration 24 h + suivi optionnel de la carte active de `Cartographie`).</li>
+<li>**Exclusions de systèmes individuels** : clic droit directement sur la carte 2D (ou onglet `Systèmes` triable par distance / ordre alphabétique). Tout système exclu apparaît grisé avec des stries diagonales sur la carte et est retiré du killboard, du verdict et des alertes.</li>
+<li>**Filtres vaisseaux** : familles métier en un clic (**Minage** du Venture au Rorqual, **Transport / Hauler** dont les haulers Upwell, **Furtifs &amp; Recon**, **Combat subcap**, **Capitaux**, **Capsules**, **Structures &amp; Déployables**) ou sélection fine par groupes et coques précises (FR/EN) ; rôle **Victime** seul par défaut (`Victime | Attaquant | Les deux`), exclusions `HS / LS / NS / WH`, **Hors PNJ** par défaut.</li>
+<li>**Killboard de zone façon zKillboard** : 2 lignes par cellule (Heure + ISK, Système + Distance, icône vaisseau + pastille rouge **`+ Podkill`** regroupée avec valeur cumulée, Victime + Corporation, Coup final + Corporation), périodes `1 h / 3 h / 24 h / 3 j / 7 j`, **`Auto-refresh`** toutes les 3 min (coché par défaut), et un simple clic sur l'icône ou la ligne ouvre la page zKillboard du kill.</li>
+<li>**Veille temps réel 100 % locale et alertes** : flux temps réel zKillboard filtré localement sur ton PC (tes zones de vie ne sont envoyées à aucun serveur tiers), **notifications Windows avec son** (notification et son désactivables séparément dans les réglages, anti-spam avec regroupement et `Silence 1 h`), et **bandeau d'alertes sur le Tableau de bord** affiché tout en haut avant les Remaps (`48 h` par défaut, réglable, boutons `Voir` et `Vu`).</li>
+</ul>
+
+<details>
+<summary>Les 5 versions précédentes</summary>
+
+<p><strong>1.1.7</strong> — 30 novembre 2026</p>
 <ul>
 <li>**Industrie › Plan** : choisis un objet et une quantité, EveMirage déroule toute la chaîne (copie, invention, réactions, fabrication) avec durées, coûts, achats et ce qui manque ; il part de tes blueprints. Les plans se conservent, et « Copier Multibuy » met la liste d'achats au format du jeu.</li>
 <li>**Industrie › Commandes** : un carnet de commandes avec échéances, prix, historique et retards en rouge.</li>
@@ -145,11 +160,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Tableau de bord** : un bandeau prévient d'un remap disponible dans les 7 jours.</li>
 <li>**Chargements visibles** : une page qui charge le dit, et changer de page n'attend plus la fin du chargement en cours.</li>
 <li>Améliorations visuelles, dont la barre de titre sombre sur toutes les fenêtres et une nouvelle icône pour Missions PvE.</li>
-</ul>
-
-<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
-
-<ul>
 <li>**Coût de la copie et de l'invention** : la copie était surestimée d'environ 45 fois, et l'invention partait de la valeur des datacores. Les deux suivent maintenant les règles de CCP. Ces coûts restent marqués « estimés » tant qu'ils n'ont pas été comparés au client.</li>
 <li>Missions et Mining utilisables hors ligne, filtre des missions sur leur seul nom.</li>
 <li>Agents introuvables en station retirés des listes.</li>
@@ -162,9 +172,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Sécurité et confidentialité renforcées** : métadonnées (EXIF) retirées des images envoyées au forum, contrôles renforcés sur les sauvegardes, le coffre et les imports, migration automatique des anciens jetons sous protection Windows, respect de la limite d'erreurs ESI.</li>
 <li>**Calculs et affichages plus justes** : réputations alignées sur la formule officielle EVE (Connections / Diplomacy), jour UTC en cours compté au prorata dans Mining et Gain, mention « (partiel) » et compte des types sans prix (dont les BPC) dans Assets, comparateur EFT compatible avec les noms d'objets à virgule, détection des trous de plus de 30 jours du portefeuille, horodatages cohérents au changement d'heure, et service de corporation optimisé et résilient aux pannes ESI.</li>
 </ul>
-
-<details>
-<summary>Les 5 versions précédentes</summary>
 
 <p><strong>1.1.6</strong> — 10 novembre 2026</p>
 <ul>
@@ -196,14 +203,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <ul>
 <li>Badge Ω / α des personnages plus grand et plus lisible</li>
 <li>Le menu de gauche défile quand un groupe s'ouvre dans une fenêtre basse : plus de rubriques coupées</li>
-</ul>
-
-<p><strong>1.1.3</strong> — 8 novembre 2026</p>
-<ul>
-<li>Standings en tableau façon bourse : les factions et corporations favorites qui ont bougé, avec leur variation sur 24 h, 3 j, 7 j ou 1 m</li>
-<li>Accélérateurs et cartes des personnages plus lisibles (Ω et α)</li>
-<li>Lancement plus rapide, prix relus en fond avec leur avancement près du bouton Prix</li>
-<li>Choix d'un personnage sans suivi, « Redémarrer » depuis la zone de notification, saisie plus fluide dans Missions PvE</li>
 </ul>
 </details>
 
