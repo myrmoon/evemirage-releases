@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.8-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/released-dec%201%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
+<img src="https://img.shields.io/badge/version-1.1.9-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/released-dec%202%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=downloads" alt="downloads">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,36 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 
 <p align="center"><img src="assets/en/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.8</strong> — December 1, 2026</p>
+<p><strong>1.1.9</strong> — December 2, 2026</p>
 
 <p align="center"><img src="assets/en/improvements.png" width="100%" alt="IMPROVEMENTS"></p>
 
+<ul>
+<li>**Navigation › Area Watch — sharper 2D map and much faster scanning**:</li>
+<li>**2× anti-aliased rendering** for systems, stargates, alert rings, diagonal exclusion hatching and a **mathematically centered 5-point vector star** for home systems, with minimal memory footprint (&lt; 1 MB) and instant hover tooltips.</li>
+<li>**Fast, automatic and progressive zKillboard scan**: non-blocking auto-scan on zone creation, page open or wider time window (respecting the 1 h SQLite cache), persistent HTTPS Keep-Alive connection, distance-ordered scan (home system first in ~1–2 s) and live progressive UI updates.</li>
+<li>**Period-aware KPI tiles**: the `Kills` tile title/breakdown and `ISK destroyed` detail dynamically match the selected period (`1 h`, `3 h`, `24 h`, `3 d`, `7 d`).</li>
+<li>**Overall UI responsiveness**:</li>
+<li>**Item icon disk cache**: eliminates thousands of repeated disk checks when switching tabs (`Industry › Jobs` reopen up to 9× faster after visiting `Blueprints`) and transfers resized icons directly via `ImageTk` without intermediate PNG re-encoding.</li>
+<li>**Lighter Compact mode (`F9`)**: toggling Compact mode no longer forces deferred screens that were never opened to build upfront.</li>
+</ul>
+
+<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
+
+<ul>
+<li>**Navigation › Area Watch**:</li>
+<li>**2D map orientation fixed**: removed the horizontal mirror flip to match EVE's official `position2D` layout (North up, South down, West left, East right).</li>
+<li>**Stable labels near viewport edges**: system names stay anchored to their node while panning and no longer jump across neighboring systems near borders.</li>
+<li>**Smooth killboard hover**: hovering rows updates only the hovered row background without redrawing the entire killboard canvas.</li>
+<li>**ESI Accounts**:</li>
+<li>**Instant cancellation when abandoning browser login**: closing the EVE SSO browser tab no longer locks the screen for 5 minutes — a fixed gold banner with countdown (`2 min` timeout) and **`Cancel connection`** button stays visible, the target row button becomes an active **`Cancel`**, right-click exposes **`Cancel ongoing connection`**, and **`Esc`** releases the wait in ~200 ms.</li>
+<li>**Row button alignment fixed**: `Reconnect`, `Set as Main` and `Disconnect` buttons no longer stack vertically on a row after layout or resize.</li>
+</ul>
+
+<details>
+<summary>The last 5 previous versions</summary>
+
+<p><strong>1.1.8</strong> — December 1, 2026</p>
 <ul>
 <li>**Navigation › Area Watch** (at the top of `Navigation`, before `Routes`): monitor PvP activity around your home areas at a glance.</li>
 <li>**2-second verdict** (`CALM` / `ACTIVE` / `HOT`) with clear factual reasons (miners/haulers hunted, repeated group activity, covert/bubbles/Black Ops) and **4 KPI tiles**.</li>
@@ -138,9 +164,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**zKillboard-style area killboard**: 2-line rows (Time + ISK, System + Distance, ship icon + red **`+ Podkill`** badge with combined ISK value, Victim + Corporation, Final blow + Corporation), `1 h / 3 h / 24 h / 3 d / 7 d` windows, **`Auto-refresh`** every 3 min (enabled by default), and single-click anywhere on the row or ship icon to open the kill on zKillboard.</li>
 <li>**100% local real-time watch &amp; alerts**: zKillboard live feed filtered locally on your PC (your home areas are never sent to any third-party server), **Windows notifications with sound** (banner and sound can be toggled independently in settings, anti-spam grouping and `Mute 1 h`), and **Dashboard alert banner** shown at the very top above Remaps (`48 h` default, configurable, with `View` and `Seen` buttons).</li>
 </ul>
-
-<details>
-<summary>The last 5 previous versions</summary>
 
 <p><strong>1.1.7</strong> — November 30, 2026</p>
 <ul>
@@ -197,12 +220,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Security**: the update is checked more strictly before it runs, and sync, Discord webhooks, the forum and the error log are hardened.</li>
 <li>**Missions**: the "Illegal activity" sheet states the real standing loss, and the compact list now reads in full.</li>
 <li>**Performance**: screens open faster (Industry › Blueprints in particular) and switching themes is much quicker.</li>
-</ul>
-
-<p><strong>1.1.3b</strong> — November 8, 2026</p>
-<ul>
-<li>Larger, clearer Ω / α badge on character cards</li>
-<li>The left menu scrolls when a group opens in a short window: no more cut-off entries</li>
 </ul>
 </details>
 

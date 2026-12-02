@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.8-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/publi%C3%A9e-1%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
+<img src="https://img.shields.io/badge/version-1.1.9-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/publi%C3%A9e-2%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=t%C3%A9l%C3%A9chargements" alt="téléchargements">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,36 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 
 <p align="center"><img src="assets/fr/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.8</strong> — 1 décembre 2026</p>
+<p><strong>1.1.9</strong> — 2 décembre 2026</p>
 
 <p align="center"><img src="assets/fr/improvements.png" width="100%" alt="AMÉLIORATIONS"></p>
 
+<ul>
+<li>**Navigation › Veille de zone — carte 2D plus nette et scan beaucoup plus rapide** :</li>
+<li>**Rendu anti-aliasé (lissage 2×)** des systèmes, portes stellaires, anneaux, stries d'exclusion et **étoile vectorielle 5 branches parfaitement centrée** pour le foyer, à faible coût mémoire (&lt; 1 Mo) et survol fluide sans redessin de la carte.</li>
+<li>**Scan zKillboard rapide, automatique et progressif** : démarrage automatique non bloquant dès la création d'une zone, l'ouverture ou l'élargissement de période (dans le respect du cache 1 h), connexion HTTPS Keep-Alive réutilisée, systèmes triés par distance croissante (foyer lu dès les 1–2 premières secondes) et affichage progressif en direct.</li>
+<li>**Tuiles KPI dynamiques** : le titre et le détail de la tuile `Kills` (ainsi que la tuile `ISK détruits`) s'adaptent automatiquement à la période sélectionnée (`1 h`, `3 h`, `24 h`, `3 j`, `7 j`).</li>
+<li>**Fluidité générale de l'interface** :</li>
+<li>**Cache disque des icônes d'objets** : supprime les milliers de vérifications disque répétées lors des changements d'onglets (réouverture d'`Industrie › Jobs` jusqu'à 9× plus rapide après visite de `Blueprints`) et transfert direct des icônes redimensionnées sans ré-encodage PNG intermédiaire.</li>
+<li>**Mode compact (`F9`) plus léger** : basculer en mode compact ne déclenche plus la construction anticipée des écrans différés non ouverts.</li>
+</ul>
+
+<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
+
+<ul>
+<li>**Navigation › Veille de zone** :</li>
+<li>**Orientation de la carte 2D corrigée** : suppression de la symétrie miroir horizontale (repère officiel EVE 2D `position2D` : Nord en haut, Sud en bas, Ouest à gauche, Est à droite).</li>
+<li>**Étiquettes stables en bordure** : les noms de systèmes restent rigidement ancrés à leur nœud lors du déplacement de la carte (plus de saut vers le bas en approchant des bords).</li>
+<li>**Survol fluide du killboard** : le passage de souris sur les lignes met à jour uniquement la couleur de fond de la ligne survolée, sans redessiner tout le tableau.</li>
+<li>**Comptes ESI** :</li>
+<li>**Annulation immédiate d'une reconnexion abandonnée** : si tu fermes l'onglet EVE SSO dans le navigateur, un bandeau doré fixe avec compte à rebours (`2 min` au lieu de `5 min`) et bouton **`Annuler la connexion`** reste visible au-dessus de la liste ; le bouton de la ligne devient **`Annuler`** actif, le menu clic droit propose **`Annuler la connexion en cours`** et la touche **`Échap`** libère l'attente en ~200 ms.</li>
+<li>**Alignement des boutons corrigé** : les boutons `Reconnecter`, `Définir comme Main` et `Déconnecter` ne se superposent plus verticalement sur une ligne après redimensionnement.</li>
+</ul>
+
+<details>
+<summary>Les 5 versions précédentes</summary>
+
+<p><strong>1.1.8</strong> — 1 décembre 2026</p>
 <ul>
 <li>**Navigation › Veille de zone** (en tête de `Navigation`, avant `Routes`) : surveille l'activité PvP autour de tes zones de vie en un coup d'œil.</li>
 <li>**Verdict 2 secondes** (`CALME` / `ACTIF` / `CHAUD`) accompagné de motifs factuels (chasse aux mineurs/transporteurs, groupe actif au même endroit, furtifs/bulles/Black Ops) et **4 tuiles KPI**.</li>
@@ -138,9 +164,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Killboard de zone façon zKillboard** : 2 lignes par cellule (Heure + ISK, Système + Distance, icône vaisseau + pastille rouge **`+ Podkill`** regroupée avec valeur cumulée, Victime + Corporation, Coup final + Corporation), périodes `1 h / 3 h / 24 h / 3 j / 7 j`, **`Auto-refresh`** toutes les 3 min (coché par défaut), et un simple clic sur l'icône ou la ligne ouvre la page zKillboard du kill.</li>
 <li>**Veille temps réel 100 % locale et alertes** : flux temps réel zKillboard filtré localement sur ton PC (tes zones de vie ne sont envoyées à aucun serveur tiers), **notifications Windows avec son** (notification et son désactivables séparément dans les réglages, anti-spam avec regroupement et `Silence 1 h`), et **bandeau d'alertes sur le Tableau de bord** affiché tout en haut avant les Remaps (`48 h` par défaut, réglable, boutons `Voir` et `Vu`).</li>
 </ul>
-
-<details>
-<summary>Les 5 versions précédentes</summary>
 
 <p><strong>1.1.7</strong> — 30 novembre 2026</p>
 <ul>
@@ -197,12 +220,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Sécurité** : la mise à jour est vérifiée plus strictement avant de se lancer, et la synchro, les webhooks Discord, le forum et le journal d'erreurs sont durcis.</li>
 <li>**Missions** : la fiche « Activité illégale » annonce la vraie perte de standing, et la liste compacte se lit en entier.</li>
 <li>**Performances** : les écrans s'ouvrent plus vite (Industrie › Blueprints notamment) et changer de thème est bien plus rapide.</li>
-</ul>
-
-<p><strong>1.1.3b</strong> — 8 novembre 2026</p>
-<ul>
-<li>Badge Ω / α des personnages plus grand et plus lisible</li>
-<li>Le menu de gauche défile quand un groupe s'ouvre dans une fenêtre basse : plus de rubriques coupées</li>
 </ul>
 </details>
 
