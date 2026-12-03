@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.9-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/released-dec%202%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
+<img src="https://img.shields.io/badge/version-1.2.0-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/released-dec%203%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=downloads" alt="downloads">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,50 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 
 <p align="center"><img src="assets/en/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.9</strong> — December 2, 2026</p>
+<p><strong>1.2.0</strong> — December 3, 2026</p>
 
 <p align="center"><img src="assets/en/improvements.png" width="100%" alt="IMPROVEMENTS"></p>
 
+<ul>
+<li>**Unified Navigation › Intel &amp; Routes**:</li>
+<li>**Renamed `Area Watch` → `Intel`** (eye icon, automatic pre-loading of corporation bases on first launch), removed duplicate `ecran_intel`, and moved base management into `Corporation › Bases` (clean empty state for NPC corporation players).</li>
+<li>**Toggleable dual-axis chart (`Map ↔ Chart`)** in `Intel` and `Routes`: displays **Kills (ships + pods bars)** and **ISK destroyed (line)** simultaneously, with right-click on any system on the map to inspect its individual chart.</li>
+<li>**`1 month` (30 d) time window** in `Intel` and `Routes` (35-day SQLite retention + rate-limited backfill + real-time progress).</li>
+<li>**Revamped Routes**: larger interactive 2D map with restored background stargate lines and capped header-collapse zoom (smooth zoom/pan, right-click `Waypoint` / `Avoid` / `Chart`), **adaptive snake path line** with directional arrows along the whole route and level-colored/scaled dots (including red arrival `A` when hot), **3 independent compact triangle toggles** (`Map`, `Path`, `Route`, saved separately for normal vs `F9` compact mode with ≥ 10 systems visible in compact), direct access to saved routes, **calibrated Highsec thresholds** (Option A: trade hubs vs gank bottlenecks including `Balle`, unified across table/path/map + semi-annual CLI tool `calibrer_chaleur_hs.py` and 180-day superadmin reminder), Dotlan-style table (**`Jumps 1h`** ESI, **`Kills / Pods`** + **`ISK destroyed`** opening the `System kills` popup → zKillboard-style inspector, auto-hidden **`Travel time`** when no ship is selected, wider 16-bar **`Trend`** sparkline, prioritized non-blocking zKillboard auto-scan), and improved live tracking (`Gamelogs` prioritized over `Chatlogs`, pilot selector, live ESI heat refresh, recent kill ahead warning).</li>
+<li>**Built-in Local Scan** in `Intel` (paste Local chat → batch ESI grouping by Alliances &amp; Corporations + Discord summary).</li>
+<li>**"In-Game Cockpit" Compact Mode (`F9` / `F8`)**:</li>
+<li>**Smart focus-free `F8` mode**: in windowed fullscreen, every click works freely without stealing focus from EVE; clicking a text field temporarily enables keyboard input and pressing `Esc` (or leaving the field) immediately returns focus to the game. Direct **`Paste`** buttons work without leaving game mode.</li>
+<li>**Enhanced compact header**: `F8` indicator, adjustable opacity (`100% / 85% / 70%`), position/size lock (`🔒`), clickable `● Intel` badge and EVE/DT clock.</li>
+<li>**Broad compact rollout**: collapsible top bar for `CadreCorpo` (+200 px width), adaptive essential columns on wide tables and vertical stacking on narrow views.</li>
+<li>**All-in-One Combat, Market, Assets, PvE, Industry &amp; Skill Planning**:</li>
+<li>**Built-in zKillboard-style Killmail Inspector + EFT export** (shared across `Routes`, `Intel`, `Killboard` and `PvP`): in-app popup showing victim (ship, portrait, corp/alliance logos, `SOLO`/`NPC`/`AWOX`/points badges), 5 visual slot bars (`High/Mid/Low/Rigs/Sub` with icons, green dropped / red destroyed borders and tooltips), zKillboard values (`Total/Dropped/Destroyed/Fitted`), items table with icons + **`Price at Jita`**, **`Final Blow` / `Top Damage`** highlight cards + full attackers table, **`Copy EFT`** and **`Evaluate in Comparator`**.</li>
+<li>Non-modal **Killboard** with `/stats/` banner (`Danger % · Gang %`), `All / Kills / Losses` filters, **visible clickable search history bar** (last 10 Char/Corp/Alli searches with remove &amp; `Clear`) and full decoupling from the corporation server (`Refresh` queries zKillboard only); sortable **D-Scan** by distance (`Nearest`), `≤ 1 AU / ≤ 10,000 km` filters, `400+` truncation warning and **`Copy Discord summary`**.</li>
+<li>**Market › Comparator (Appraisal)**: instant Sell / Buy / Split / configurable Buyback `%` + `m³` + `ISK/m³` + **`Copy Discord`**.</li>
+<li>**Market › Orders**: exact **`±1 tick` (CCP 4 significant figures rule)** ready to paste in-game + `Outbid` / `Expires &lt; 3 d` filters + fill percentage.</li>
+<li>**Market › Contracts**: `Active` filter by default + multi-item detail panel with volume (`m³`) and Jita comparison.</li>
+<li>**Market › Prices (5 hubs)**: parallel 5-hub fetches, 15-min disk cache and `30 d / 90 d` price/volume chart.</li>
+<li>**Assets &amp; Ships**: `[Fitted]` badge and **`Copy EFT`** from local assets; **Flat view sorted by Value &amp; `m³`** and local `7 d Net Worth` tracking.</li>
+<li>**PvE Missions &amp; LP Store**: **Damage to tank (EM/Th/Ki/Ex)** and damage to deal (including mission chains), **`Copy EFT fit`** and local **LP Store calculator (`ISK / LP net`)**.</li>
+<li>**Industry &amp; Skill Planning (EveLens parity)**: **Sell / Net profit / Margin % / ISK·h / N-slot makespan** and **`Fetch missing prices`** on `Plan`, **`Open in Plan`** bridges from `Production` and `Orders`, **EFT Fit Importer / Skill Checker** with **Multi-Character "Who Can Fly?" Matrix** in `Plan Editor`, **Universal Ships, Modules &amp; CCP Masteries I–V Browser** (FR/EN search, recursive prerequisites, 1-click add to plan) in `Skills`, **Jump Clone** selector + **Cerebral Accelerator** &amp; unallocated SP simulator in `Attributes`, **`Apply to Remaps`** button, **`Current → Target`** display in `Remaps`, **Alpha clone** warning, `Copy next in queue` aligned with edited plans, and **multi-PC sync of skill plans, remaps and skillbook tracking** (`plans` domain).</li>
+<li>**Harvesting, Personal, Corporation &amp; System**:</li>
+<li>**Mining**: **`Belt / Moon Survey Scanner`** (Raw vs Refined + Discord) and `ISK/h`; **Scout**: multi-line **`Probe Scanner`** paste; **PI**: `m³/day`, POCO tax and **`Copy hauling route`**; **Jobs**: `Active / Finished` filters and Windows job-completion notification.</li>
+<li>**Income**: per-character breakdown + `ISK/h`; **Wallet**: **`Export CSV`**; **Cartography**: 1-click links to `Intel` and `D-Scan`; **Notes**: `+1 h` / `Tomorrow DT` shortcuts; **Corporation**: **`Copy fleet ping`** (`Activities`), services/fuel calculator (`Structures`), `Unread` filter (`Forum`), double-click (`Members`).</li>
+<li>**Unified `Preferences…` window** (Appearance &amp; Languages, `F9`/`F8` Cockpit, Data &amp; &gt;30-day backup reminder).</li>
+</ul>
+
+<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
+
+<ul>
+<li>**`Intel` &amp; `Routes` maps**: fixed left-clipped nodes and disappearing labels on zoom-out, disabled wormhole shortcuts (`Thera`/`Turnur`) by default in `Routes`, unified `(+x, -y)` orientation, smooth real-time progress during `1 month` scans (no longer stuck at `94%`).</li>
+<li>**Compact &amp; multi-monitor**: guaranteed `en_compact()` propagation on lazy tabs/sub-views, proper handling of negative-coordinate monitors, fixed `TclError` on dynamic banners in scrollable pages, unified dark context menus and removal of obsolete orphan screens (`What to do?`, `My ships`).</li>
+<li>**Skills, Remaps &amp; ESI**: cerebral accelerator stripping from ESI `/attributes/` (no more bases &gt; 99 or remaps suggesting already-active attributes), full **308/308 attribute implants** recognition (Genolution, High/Mid/Low-grade sets…), exact CCP SP formula `ceil(250 × rank × 32^((L-1)/2))`, `trainingStartSP` mid-level support, `lastTimedRespec` compliance, pre-2010 historical base validation (`Per &lt; 17`), 7-day default threshold for bonus remaps, skipping finished entries in active queue, ESI cross-check invalidating cancelled gamelog boosters, and frozen `.exe` paths (`chemins.ecrit`/`chemins.livre_ou_ecrit`) in `extraire`/`lieux`/`planifier`/`commun`.</li>
+<li>**Miscellaneous fixes**: ISO chronological sorting in `Mining › Journal`, double-ESI read guard in `Standings &amp; journal`, timezone fix in `Attribute Optimizer`, localized names in `Epic Arc`, explicit empty state in `Remaps` (tab always shown).</li>
+</ul>
+
+<details>
+<summary>The last 5 previous versions</summary>
+
+<p><strong>1.1.9</strong> — December 2, 2026</p>
 <ul>
 <li>**Navigation › Area Watch — sharper 2D map and much faster scanning**:</li>
 <li>**2× anti-aliased rendering** for systems, stargates, alert rings, diagonal exclusion hatching and a **mathematically centered 5-point vector star** for home systems, with minimal memory footprint (&lt; 1 MB) and instant hover tooltips.</li>
@@ -136,11 +176,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Overall UI responsiveness**:</li>
 <li>**Item icon disk cache**: eliminates thousands of repeated disk checks when switching tabs (`Industry › Jobs` reopen up to 9× faster after visiting `Blueprints`) and transfers resized icons directly via `ImageTk` without intermediate PNG re-encoding.</li>
 <li>**Lighter Compact mode (`F9`)**: toggling Compact mode no longer forces deferred screens that were never opened to build upfront.</li>
-</ul>
-
-<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
-
-<ul>
 <li>**Navigation › Area Watch**:</li>
 <li>**2D map orientation fixed**: removed the horizontal mirror flip to match EVE's official `position2D` layout (North up, South down, West left, East right).</li>
 <li>**Stable labels near viewport edges**: system names stay anchored to their node while panning and no longer jump across neighboring systems near borders.</li>
@@ -149,9 +184,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Instant cancellation when abandoning browser login**: closing the EVE SSO browser tab no longer locks the screen for 5 minutes — a fixed gold banner with countdown (`2 min` timeout) and **`Cancel connection`** button stays visible, the target row button becomes an active **`Cancel`**, right-click exposes **`Cancel ongoing connection`**, and **`Esc`** releases the wait in ~200 ms.</li>
 <li>**Row button alignment fixed**: `Reconnect`, `Set as Main` and `Disconnect` buttons no longer stack vertically on a row after layout or resize.</li>
 </ul>
-
-<details>
-<summary>The last 5 previous versions</summary>
 
 <p><strong>1.1.8</strong> — December 1, 2026</p>
 <ul>
@@ -210,16 +242,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>30 corporation tenure badges</li>
 <li>Member page redesigned: portrait, characters, badges</li>
 <li>Character logout: the security copy of the tokens is deleted at the next launch</li>
-</ul>
-
-<p><strong>1.1.4</strong> — November 9, 2026</p>
-<ul>
-<li>**PC sync**: your wallet, reputations and mining from all your PCs come together through a Google Drive, OneDrive or Dropbox folder, set up in one click in Settings; your tokens never travel.</li>
-<li>**Dashboard**: the activity period also offers 1 year, and the Standings card gathers every standing from all your characters with the net total, rises in green and drops in red.</li>
-<li>**Visual improvements** on the dashboard.</li>
-<li>**Security**: the update is checked more strictly before it runs, and sync, Discord webhooks, the forum and the error log are hardened.</li>
-<li>**Missions**: the "Illegal activity" sheet states the real standing loss, and the compact list now reads in full.</li>
-<li>**Performance**: screens open faster (Industry › Blueprints in particular) and switching themes is much quicker.</li>
 </ul>
 </details>
 

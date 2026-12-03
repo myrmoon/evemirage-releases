@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.9-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/publi%C3%A9e-2%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
+<img src="https://img.shields.io/badge/version-1.2.0-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/publi%C3%A9e-3%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=t%C3%A9l%C3%A9chargements" alt="téléchargements">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,50 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 
 <p align="center"><img src="assets/fr/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.1.9</strong> — 2 décembre 2026</p>
+<p><strong>1.2.0</strong> — 3 décembre 2026</p>
 
 <p align="center"><img src="assets/fr/improvements.png" width="100%" alt="AMÉLIORATIONS"></p>
 
+<ul>
+<li>**Navigation › Intel &amp; Routes unifiés** :</li>
+<li>**Renommage `Veille de zone` → `Intel`** (icône œil, pré-chargement automatique des bases de corporation au premier lancement) et suppression du doublon `ecran_intel`, avec rapatriement de la gestion des bases dans `Corporation › Bases` (état vide propre pour les joueurs en corporation NPC).</li>
+<li>**Graphique 2 axes interchangeable (`Carte ↔ Graphique`)** dans `Intel` et `Routes` : affiche simultanément les **Kills (barres vaisseaux + pods)** et les **ISK détruits (courbe)**, avec clic droit sur n'importe quel système sur la carte pour voir son graphique individuel.</li>
+<li>**Horizon `1 mois` (30 j)** dans `Intel` et `Routes` (rétention SQLite portée à 35 jours + backfill plafonné anti-429 + progression temps réel).</li>
+<li>**Routes repensées** : carte 2D interactive agrandie avec portes grises restaurées et zoom plafonné au repli (zoom/pan fluide, clic droit `Étape` / `Éviter` / `Graphique`), **ligne de trajet en serpent adaptatif** avec flèches directionnelles sur tout le parcours et ronds colorés/grossis selon le niveau (y compris l'arrivée `A` rouge si chaude), **3 bascules discrètes à triangle** indépendantes (`Carte`, `Trajet`, `Route`, mémorisées séparément en normal et compact `F9` avec ≥ 10 systèmes visibles en compact), accès direct aux routes enregistrées complètes, **barème Highsec calibré** (Option A : hubs commerciaux vs goulots de gank incluant `Balle`, unifié tableau/trajet/carte + outil CLI semestriel `calibrer_chaleur_hs.py` et rappel superadmin 180 j), tableau enrichi façon Dotlan (**`Sauts 1 h`** ESI, **`Kills / Pods`** + **`ISK détruits`** ouvrant la popup `Kills du système` → inspecteur zKillboard, **`Temps trajet`** masqué automatiquement sans vaisseau, **`Tendance`** 16 barres élargie, auto-scan zKillboard non bloquant priorisé), et suivi en vol amélioré (`Gamelogs` prioritaires sur `Chatlogs`, sélecteur de pilote, rafraîchissement live chaleur ESI, alerte kill récent devant).</li>
+<li>**Local Scan intégré** dans `Intel` (collage du canal Local → regroupement par Alliances et Corporations en batch ESI public + copie Discord).</li>
+<li>**Mode Compact « Cockpit In-Game » (`F9` / `F8`)** :</li>
+<li>**Mode `F8` sans vol de focus intelligent** : en plein écran fenêtré, tous les clics fonctionnent librement sans faire perdre le focus à EVE ; cliquer dans un champ de saisie déverrouille temporairement le clavier et `Échap` (ou quitter le champ) rend immédiatement la main au jeu. Boutons **`Coller`** directs sans quitter le mode jeu.</li>
+<li>**Bandeau compact enrichi** : témoin `F8`, opacité réglable (`100 % / 85 % / 70 %`), verrouillage position/taille (`🔒`), pastille `● Intel` cliquable et heure EVE/DT.</li>
+<li>**Déploiement généralisé du compact** : `CadreCorpo` compactable en barre haute (+200 px gagnés), colonnes essentielles adaptatives sur les tableaux larges et empilement vertical sur les écrans étroits (`Notes`, `Mail`, `Comparateur`, `Standings et journal`, `Minage`, `PI`, `Portefeuille`, `Ordres`, `Contrats`, `Assets`, `Blueprints`, `Jobs`).</li>
+<li>**Combat, Marché, Assets, PvE, Industrie &amp; Planification « Tout-en-Un »** :</li>
+<li>**Inspecteur de killmail intégré « style zKillboard » + export EFT** (partagé entre `Routes`, `Intel`, `Killboard` et `PvP`) : affiche dans une popup interne la victime (vaisseau, portrait, logos corp/alliance, badges `SOLO`/`PNJ`/`AWOX`/points), 5 barres visuelles de slots (`Hauts/Moyens/Bas/Rigs/Sub` avec icônes, vert lâché / rouge détruit et infobulles), valeurs zKillboard (`Total/Lâché/Détruit/Fitté`), tableau des items avec icônes + **`Chiffrer Jita`**, cartes **`Coup fatal` / `Dégâts max`** + tableau complet des attaquants, **`Copier EFT`** et **`Évaluer dans Comparateur`**.</li>
+<li>**Killboard** non-modal avec bandeau `/stats/` (`Danger % · Gang %`), filtres `Tous / Kills / Pertes`, **barre d'historique visible et cliquable** (10 dernières recherches Perso/Corpo/Alli avec retrait et `Vider`) et autonomie complète vis-à-vis du serveur corpo (`Actualiser` sur zKillboard uniquement) ; **D-Scan** triable par distance (`Plus proche`), filtres `≤ 1 UA / ≤ 10 000 km`, avertissement `400+` et **`Copier résumé Discord`**.</li>
+<li>**Marché › Comparateur (Appraisal)** : évaluation instantanée Vente / Achat / Split / Buyback réglable (`%`) + `m³` + `ISK/m³` + **`Copier Discord`**.</li>
+<li>**Marché › Ordres** : calcul exact **`±1 tick` (règle CCP 4 chiffres significatifs)** prêt à coller en jeu + filtres `Dépassés` et `Expire &lt; 3 j` + volume `% rempli`.</li>
+<li>**Marché › Contrats** : filtre `Actifs` par défaut + panneau détail multi-items avec volume `m³` et comparaison Jita.</li>
+<li>**Marché › Prix (5 hubs)** : requêtes parallèles sur les 5 hubs, cache disque 15 min et courbe historique prix/volume `30 j / 90 j`.</li>
+<li>**Assets &amp; Vaisseaux** : badge `[Fitté]` et **`Copier EFT`** depuis les assets locaux ; **Vue plate triable par Valeur &amp; `m³`** et suivi local du patrimoine (`Net Worth 7 j`).</li>
+<li>**Missions PvE &amp; LP Store** : affichage des **Dégâts à tanker (EM/Th/Ki/Ex)** et à infliger (chaînes incluses), **`Copier fit EFT`** et **Calculateur LP Store (`ISK / LP net`)** accessible depuis `Missions` et `Corporations`.</li>
+<li>**Industrie &amp; Planification (parité EveLens)** : bilan **Vente / Bénéfice net / Marge % / ISK·h / Délai N slots** et **`Relever prix manquants`** sur `Plan`, passerelles **`Ouvrir dans Plan`** depuis `Production` et `Commandes`, **Import / Vérificateur de fit EFT** avec **Matrice multi-comptes « Qui peut piloter ? »** dans `Éditeur de plan`, **Navigateur universel Vaisseaux, Modules &amp; Maîtrises CCP I..V** (recherche FR/EN, prérequis récursifs, ajout 1 clic au plan) dans `Compétences`, sélecteur de **Jump Clones** + simulateur d'**Accélérateur cérébral** et points libres dans `Attributs`, bouton **`Appliquer aux Remaps`**, affichage **`Actuels → Cibles`** dans `Remaps`, alerte **clone Alpha**, `Copier la suite de la file` aligné sur le plan édité, et **synchronisation multi-PC des plans, remaps et suivi des livres** (`domaine plans`).</li>
+<li>**Harvesting, Personnel, Corporation &amp; Système** :</li>
+<li>**Mining** : outil **`Scan ceinture / lune` (Survey Scanner)** (Brut vs Raffiné + Discord) et cadence `ISK/h` ; **Scout** : import multi-lignes **`Probe Scanner`** ; **PI** : `m³/jour`, taxe POCO et **`Copier la tournée`** ; **Jobs** : filtres `Actifs / Terminés` et alerte Windows fin de job.</li>
+<li>**Gain** : répartition par personnage + `ISK/h` ; **Portefeuille** : **`Exporter CSV`** ; **Cartographie** : ponts 1-clic vers `Intel` et `D-Scan` ; **Notes** : raccourcis `+1 h` / `Demain DT` ; **Corporation** : **`Copier ping flotte`** (`Activités`), services/carburant (`Structures`), filtre `Non lus` (`Forum`), double-clic (`Membres`).</li>
+<li>**Fenêtre unifiée `Préférences…`** (Apparence &amp; Langues, Cockpit `F9`/`F8`, Données &amp; rappel sauvegarde &gt; 30 j).</li>
+</ul>
+
+<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
+
+<ul>
+<li>**Carte `Intel` &amp; `Routes`** : suppression des nœuds tronqués à gauche et des labels effacés au dézoom, désactivation par défaut des trous de ver (`Thera`/`Turnur`) dans `Routes`, orientation `(+x, -y)` unifiée, progression fluide pendant un scan `1 mois` (plus de blocage apparent à `94 %`).</li>
+<li>**Mode compact &amp; multi-écran** : propagation garantie de `en_compact()` aux onglets et sous-vues paresseux, gestion propre des moniteurs à coordonnées négatives (`ajuster_geometrie`, volet `Missions PvE`), protection contre les `TclError` sur bandeaux dynamiques en page défilante, menus contextuels sombres unifiés et suppression des écrans orphelins obsolètes (`Que faire ?`, `Mes vaisseaux`).</li>
+<li>**Compétences, Remaps &amp; ESI** : assainissement des accélérateurs cérébraux dans `/attributes/` (fin des bases &gt; 99 et des remaps proposés vers des attributs déjà actifs), prise en compte des **308/308 implants d'attributs** (Genolution, High/Mid/Low-grade…), formule CCP exacte `ceil(250 × rang × 32^((L-1)/2))`, `trainingStartSP` en cours de niveau, respect de `lastTimedRespec`, validation des bases historiques pré-2010 (`Per &lt; 17`), seuil par défaut 7 j pour les remaps bonus, saut des entrées échues dans la file en cours, invalidation des faux positifs accélérateurs gamelog via l'ESI, et chemins `.exe` (`chemins.ecrit`/`chemins.livre_ou_ecrit`) dans `extraire`/`lieux`/`planifier`/`commun`.</li>
+<li>**Correctifs divers** : tri chronologique ISO sur `Mining › Journal`, garde anti-double lecture ESI sur `Standings et journal`, fuseau horaire dans `Optimiseur d'attributs`, noms localisés dans `Epic Arc`, état vide explicite dans `Remaps` (onglet toujours présent).</li>
+</ul>
+
+<details>
+<summary>Les 5 versions précédentes</summary>
+
+<p><strong>1.1.9</strong> — 2 décembre 2026</p>
 <ul>
 <li>**Navigation › Veille de zone — carte 2D plus nette et scan beaucoup plus rapide** :</li>
 <li>**Rendu anti-aliasé (lissage 2×)** des systèmes, portes stellaires, anneaux, stries d'exclusion et **étoile vectorielle 5 branches parfaitement centrée** pour le foyer, à faible coût mémoire (&lt; 1 Mo) et survol fluide sans redessin de la carte.</li>
@@ -136,11 +176,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Fluidité générale de l'interface** :</li>
 <li>**Cache disque des icônes d'objets** : supprime les milliers de vérifications disque répétées lors des changements d'onglets (réouverture d'`Industrie › Jobs` jusqu'à 9× plus rapide après visite de `Blueprints`) et transfert direct des icônes redimensionnées sans ré-encodage PNG intermédiaire.</li>
 <li>**Mode compact (`F9`) plus léger** : basculer en mode compact ne déclenche plus la construction anticipée des écrans différés non ouverts.</li>
-</ul>
-
-<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
-
-<ul>
 <li>**Navigation › Veille de zone** :</li>
 <li>**Orientation de la carte 2D corrigée** : suppression de la symétrie miroir horizontale (repère officiel EVE 2D `position2D` : Nord en haut, Sud en bas, Ouest à gauche, Est à droite).</li>
 <li>**Étiquettes stables en bordure** : les noms de systèmes restent rigidement ancrés à leur nœud lors du déplacement de la carte (plus de saut vers le bas en approchant des bords).</li>
@@ -149,9 +184,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Annulation immédiate d'une reconnexion abandonnée** : si tu fermes l'onglet EVE SSO dans le navigateur, un bandeau doré fixe avec compte à rebours (`2 min` au lieu de `5 min`) et bouton **`Annuler la connexion`** reste visible au-dessus de la liste ; le bouton de la ligne devient **`Annuler`** actif, le menu clic droit propose **`Annuler la connexion en cours`** et la touche **`Échap`** libère l'attente en ~200 ms.</li>
 <li>**Alignement des boutons corrigé** : les boutons `Reconnecter`, `Définir comme Main` et `Déconnecter` ne se superposent plus verticalement sur une ligne après redimensionnement.</li>
 </ul>
-
-<details>
-<summary>Les 5 versions précédentes</summary>
 
 <p><strong>1.1.8</strong> — 1 décembre 2026</p>
 <ul>
@@ -210,16 +242,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>30 badges d'ancienneté dans la corporation</li>
 <li>Page d'un membre refaite : portrait, personnages, badges</li>
 <li>Déconnexion d'un personnage : la copie de sécurité des jetons est effacée au lancement suivant</li>
-</ul>
-
-<p><strong>1.1.4</strong> — 9 novembre 2026</p>
-<ul>
-<li>**Synchro des PC** : le portefeuille, les réputations et le minage de tous tes PC se rejoignent par un dossier Google Drive, OneDrive ou Dropbox, réglé en un clic dans Réglages ; tes jetons ne voyagent jamais.</li>
-<li>**Tableau de bord** : la période des activités propose aussi 1 an, et la carte Standings rassemble chaque standing de tous tes personnages avec le net total, hausses en vert et baisses en rouge.</li>
-<li>**Améliorations visuelles** sur le tableau de bord.</li>
-<li>**Sécurité** : la mise à jour est vérifiée plus strictement avant de se lancer, et la synchro, les webhooks Discord, le forum et le journal d'erreurs sont durcis.</li>
-<li>**Missions** : la fiche « Activité illégale » annonce la vraie perte de standing, et la liste compacte se lit en entier.</li>
-<li>**Performances** : les écrans s'ouvrent plus vite (Industrie › Blueprints notamment) et changer de thème est bien plus rapide.</li>
 </ul>
 </details>
 
