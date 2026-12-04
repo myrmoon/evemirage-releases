@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.2.0-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/publi%C3%A9e-3%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
+<img src="https://img.shields.io/badge/version-1.2.1-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/publi%C3%A9e-4%20déc.%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="publiée">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=t%C3%A9l%C3%A9chargements" alt="téléchargements">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,39 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 
 <p align="center"><img src="assets/fr/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.2.0</strong> — 3 décembre 2026</p>
+<p><strong>1.2.1</strong> — 4 décembre 2026</p>
 
 <p align="center"><img src="assets/fr/improvements.png" width="100%" alt="AMÉLIORATIONS"></p>
 
+<ul>
+<li>**Planification › Éditeur de plan universel &amp; Optimiseur d'ordre** :</li>
+<li>**Accessible immédiatement à tout personnage connecté à l'ESI** : plus besoin de configurer `reglages.json` au préalable — sélectionnez n'importe quel personnage et démarrez son plan en un clic.</li>
+<li>**Import en 1 clic de la file d'entraînement ESI (`Importer file ESI`)** : récupère la file en cours (y compris en pause), ajoute les prérequis manquants sans doublon et reste annulable via `Ctrl+Z`.</li>
+<li>**Optimiseur d'ordre &amp; de remaps (`Optimiser l'ordre…`)** : regroupe automatiquement les compétences par paires d'attributs pour réduire la durée totale et le nombre de remaps tout en respectant strictement les prérequis EVE, avec aperçu **Avant → Après** (durée gagnée, blocs, remaps), choix **« Respecter les priorités (1..5) »** (par défaut, garde votre ordre voulu) ou **« Temps minimum (regroupement libre) »**, et annulation complète (`Ctrl+Z`).</li>
+<li>**Assistant IA gratuit &amp; local (`Assistant IA (gratuit)…`)** : remplace l'ancien champ `Planifier pour` — génère un prompt anonyme clé-en-main (sans nom de personnage ni donnée privée) utilisable gratuitement dans ChatGPT, Claude, Gemini, Mistral ou Ollama local, puis nettoie, analyse et valide chaque compétence collée contre le SDE officiel CCP (filtrage des hallucinations, ajout automatique des prérequis manquants, raccourci direct vers `Vaisseaux &amp; Maîtrises…`).</li>
+<li>**Synchronisation multi-PC complète (7 domaines)** :</li>
+<li>Extension de `Synchroniser mes PC…` (Google Drive / OneDrive / Dropbox, 100 % local, zéro jeton ESI) aux **`Notes`** (dossiers, rappels et suppressions via tombstones horodatés + SQLite WAL anti-verrou), aux **`Routes favorites`** (systèmes et routes complètes) et aux **`Zones Intel`** (zones, foyers et exclusions de systèmes, sans jamais partager les réglages d'alertes ou de silence locaux au poste).</li>
+<li>Mise à jour automatique en direct des écrans ouverts, du Tableau de bord (rappels) et du moteur Intel (R2Z2) après chaque synchronisation de fond.</li>
+<li>**Performance, fluidité, CPU au repos &amp; mémoire (Lot Perf 2)** :</li>
+<li>**Ouverture d'écrans accélérée** : suppression des redessins multiples à l'ouverture de `Jobs`, `Blueprints`, `Ordres`, `Contrats` et `Corporations favorites`, résolution instantanée des noms d'objets ESI via le cache binaire SDE (fin du scan du ZIP de 95 Mo sous GIL), et caches `mtime` sur `jetons.json` (DPAPI), `reglages.json` et le bilan PvE/flux du `Tableau de bord`.</li>
+<li>**CPU au repos réduit en mode compact (`F9`)** : arrêt de la veille des étiquettes sur les onglets cachés (reprise au retour sur l'onglet) et espacement automatique une fois la page stabilisée ; `Jobs` ne redessine plus le tableau toutes les 30 s lorsqu'aucun job n'est actif.</li>
+<li>**Empreinte mémoire assainie** : suivi des étiquettes de thème via références faibles (`WeakKeyDictionary`, libération immédiate des widgets fermés), partage d'une police unique pour les étoiles dans `Corporations`, et suppression des copies redondantes d'icônes de repli dans `LogosCorporations`.</li>
+<li>**Mode Compact (`F9`) affiné** : empilement vertical adaptatif sur `Attributs` (`OptimiseurAttributs`), inspecteur compact en bas sur `Éditeur de plan`, et protection `emballer_avant` du détail des `Contrats` en page défilante.</li>
+</ul>
+
+<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
+
+<ul>
+<li>**Contrats en mode compact (`F9`)** : correction d'un crash `TclError` lors de la sélection d'un contrat dans une page compacte défilante.</li>
+<li>**Éditeur de plan &amp; Optimiseur** : synchronisation exacte de la case `Grouper par priorité` lors de l'application ou de l'annulation (`Ctrl+Z`) d'une optimisation d'ordre, et préservation stricte du préfixe « premier objectif d'abord » (`fin_premier`).</li>
+<li>**Icônes de blueprints &amp; Tableau de bord** : réinitialisation de la tranche de pose dans `IconesTypes.preparer()` (évite qu'une copie possédée reste sur son icône de repli après arrivée ESI) et fiabilisation du cache d'empreinte du bilan PvE.</li>
+<li>**Robustesse des écrans** : protections `winfo_exists()` / `TclError` lors de la fermeture pendant une lecture asynchrone (`Jobs`, `Blueprints`, `Ordres`, `Contrats`, `Portefeuille`, `Gain`).</li>
+</ul>
+
+<details>
+<summary>Les 5 versions précédentes</summary>
+
+<p><strong>1.2.0</strong> — 3 décembre 2026</p>
 <ul>
 <li>**Navigation › Intel &amp; Routes unifiés** :</li>
 <li>**Renommage `Veille de zone` → `Intel`** (icône œil, pré-chargement automatique des bases de corporation au premier lancement) et suppression du doublon `ecran_intel`, avec rapatriement de la gestion des bases dans `Corporation › Bases` (état vide propre pour les joueurs en corporation NPC).</li>
@@ -153,19 +182,11 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>**Mining** : outil **`Scan ceinture / lune` (Survey Scanner)** (Brut vs Raffiné + Discord) et cadence `ISK/h` ; **Scout** : import multi-lignes **`Probe Scanner`** ; **PI** : `m³/jour`, taxe POCO et **`Copier la tournée`** ; **Jobs** : filtres `Actifs / Terminés` et alerte Windows fin de job.</li>
 <li>**Gain** : répartition par personnage + `ISK/h` ; **Portefeuille** : **`Exporter CSV`** ; **Cartographie** : ponts 1-clic vers `Intel` et `D-Scan` ; **Notes** : raccourcis `+1 h` / `Demain DT` ; **Corporation** : **`Copier ping flotte`** (`Activités`), services/carburant (`Structures`), filtre `Non lus` (`Forum`), double-clic (`Membres`).</li>
 <li>**Fenêtre unifiée `Préférences…`** (Apparence &amp; Langues, Cockpit `F9`/`F8`, Données &amp; rappel sauvegarde &gt; 30 j).</li>
-</ul>
-
-<p align="center"><img src="assets/fr/fixes.png" width="100%" alt="CORRECTIONS"></p>
-
-<ul>
 <li>**Carte `Intel` &amp; `Routes`** : suppression des nœuds tronqués à gauche et des labels effacés au dézoom, désactivation par défaut des trous de ver (`Thera`/`Turnur`) dans `Routes`, orientation `(+x, -y)` unifiée, progression fluide pendant un scan `1 mois` (plus de blocage apparent à `94 %`).</li>
 <li>**Mode compact &amp; multi-écran** : propagation garantie de `en_compact()` aux onglets et sous-vues paresseux, gestion propre des moniteurs à coordonnées négatives (`ajuster_geometrie`, volet `Missions PvE`), protection contre les `TclError` sur bandeaux dynamiques en page défilante, menus contextuels sombres unifiés et suppression des écrans orphelins obsolètes (`Que faire ?`, `Mes vaisseaux`).</li>
 <li>**Compétences, Remaps &amp; ESI** : assainissement des accélérateurs cérébraux dans `/attributes/` (fin des bases &gt; 99 et des remaps proposés vers des attributs déjà actifs), prise en compte des **308/308 implants d'attributs** (Genolution, High/Mid/Low-grade…), formule CCP exacte `ceil(250 × rang × 32^((L-1)/2))`, `trainingStartSP` en cours de niveau, respect de `lastTimedRespec`, validation des bases historiques pré-2010 (`Per &lt; 17`), seuil par défaut 7 j pour les remaps bonus, saut des entrées échues dans la file en cours, invalidation des faux positifs accélérateurs gamelog via l'ESI, et chemins `.exe` (`chemins.ecrit`/`chemins.livre_ou_ecrit`) dans `extraire`/`lieux`/`planifier`/`commun`.</li>
 <li>**Correctifs divers** : tri chronologique ISO sur `Mining › Journal`, garde anti-double lecture ESI sur `Standings et journal`, fuseau horaire dans `Optimiseur d'attributs`, noms localisés dans `Epic Arc`, état vide explicite dans `Remaps` (onglet toujours présent).</li>
 </ul>
-
-<details>
-<summary>Les 5 versions précédentes</summary>
 
 <p><strong>1.1.9</strong> — 2 décembre 2026</p>
 <ul>
@@ -233,15 +254,6 @@ EveMirage dans une langue, les objets du jeu dans une autre : <strong>deux régl
 <li>Journal de la corporation : chaque arrivée et chaque départ de la corporation y est noté, que le membre utilise EveMirage ou non</li>
 <li>Un nouveau membre apparaît à sa vraie date d'entrée dans la corporation</li>
 <li>Nouveau droit ESI en lecture seule (liste des membres) : une fenêtre propose de reconnecter vos personnages au premier lancement</li>
-</ul>
-
-<p><strong>1.1.5</strong> — 10 novembre 2026</p>
-<ul>
-<li>Journal de la corporation : une carte sous le killboard de Corporation › Général (nouveaux membres, départs, co-dirigeants, badges décernés) et un historique consultable</li>
-<li>13 distinctions honorifiques, décernées par le chef de la corporation ou un co-dirigeant</li>
-<li>30 badges d'ancienneté dans la corporation</li>
-<li>Page d'un membre refaite : portrait, personnages, badges</li>
-<li>Déconnexion d'un personnage : la copie de sécurité des jetons est effacée au lancement suivant</li>
 </ul>
 </details>
 

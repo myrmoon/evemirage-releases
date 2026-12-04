@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.2.0-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
-<img src="https://img.shields.io/badge/released-dec%203%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
+<img src="https://img.shields.io/badge/version-1.2.1-F5A524?style=for-the-badge&labelColor=1B1E23" alt="version">
+<img src="https://img.shields.io/badge/released-dec%204%2C%202026-F5A524?style=for-the-badge&labelColor=1B1E23" alt="released">
 <img src="https://img.shields.io/github/downloads/myrmoon/evemirage-releases/total?style=for-the-badge&labelColor=1B1E23&color=F5A524&label=downloads" alt="downloads">
 <img src="https://img.shields.io/badge/windows-10%20%C2%B7%2011-F5A524?style=for-the-badge&labelColor=1B1E23" alt="Windows 10 · 11">
 </p>
@@ -124,10 +124,39 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 
 <p align="center"><img src="assets/en/version.png" width="100%" alt="VERSION"></p>
 
-<p><strong>1.2.0</strong> — December 3, 2026</p>
+<p><strong>1.2.1</strong> — December 4, 2026</p>
 
 <p align="center"><img src="assets/en/improvements.png" width="100%" alt="IMPROVEMENTS"></p>
 
+<ul>
+<li>**Planning › Universal Plan Editor &amp; Order Optimizer**:</li>
+<li>**Immediately usable for every ESI-connected character**: no prior `reglages.json` setup required — pick any character and build their skill plan in one click.</li>
+<li>**1-click ESI skill queue import (`Import ESI queue`)**: imports the current queue (including paused queues), inserts missing prerequisites without duplicates, and supports full `Ctrl+Z` undo.</li>
+<li>**Order &amp; Remap Optimizer (`Optimize order…`)**: automatically groups skills by attribute pairs to minimize total training time and remaps while strictly preserving EVE prerequisites, with a **Before → After** preview (time saved, attribute blocks, remaps), **“Respect priorities (1..5)”** (default, preserves your intended order) or **“Minimum time (free grouping)”** modes, and 1-click undo (`Ctrl+Z`).</li>
+<li>**Free, local AI Assistant (`AI Assistant (free)…`)**: replaces the old `Plan for` field — generates a ready-to-paste anonymous prompt (no character name or private data) usable for free with ChatGPT, Claude, Gemini, Mistral or local Ollama, then cleans, parses and validates every pasted skill against the official CCP SDE (filters hallucinations, adds missing prerequisites automatically, plus a direct `Ships &amp; Masteries…` shortcut).</li>
+<li>**Complete Multi-PC Sync (7 domains)**:</li>
+<li>Extended `Sync my PCs…` (Google Drive / OneDrive / Dropbox, 100% local, zero ESI tokens) to **`Notes`** (folders, reminders and deletions via timestamped tombstones + lock-safe SQLite WAL), **`Favorite routes`** (systems and saved routes) and **`Intel zones`** (zones, hubs and system exclusions, while keeping local alert/snooze settings strictly per-PC).</li>
+<li>Automatic live refresh of open screens, Dashboard reminders and the Intel alert engine (R2Z2) after each background sync.</li>
+<li>**Performance, responsiveness, idle CPU &amp; memory (Perf Lot 2)**:</li>
+<li>**Faster tab openings**: eliminated redundant redraws when opening `Jobs`, `Blueprints`, `Orders`, `Contracts` and `Favorite Corporations`, instant ESI type-name resolution from the binary SDE cache (eliminating 95 MB ZIP scans under the GIL), and `mtime` caches for `jetons.json` (DPAPI), `reglages.json` and Dashboard PvE/wallet flows.</li>
+<li>**Near-zero idle CPU in compact mode (`F9`)**: paused label-wrapping timers on hidden tabs (resumed on `&lt;Map&gt;`) with automatic backoff when stable; `Jobs` no longer rebuilds its table every 30 s when no active job is running.</li>
+<li>**Lower memory retention**: weak-reference theme tag tracking (`WeakKeyDictionary`, immediate release of closed widgets), shared star font in `Corporations`, and skipping redundant placeholder copies in `LogosCorporations`.</li>
+<li>**Refined Compact Mode (`F9`)**: adaptive vertical stacking in `Attributes` (`Attribute Optimizer`), compact bottom inspector in `Plan Editor`, and scroll-safe `emballer_avant` layout for `Contracts` details.</li>
+</ul>
+
+<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
+
+<ul>
+<li>**Contracts in compact mode (`F9`)**: fixed a `TclError` crash when selecting a contract inside a scrollable compact view.</li>
+<li>**Plan Editor &amp; Optimizer**: kept the `Group by priority` toggle in exact sync when applying or undoing (`Ctrl+Z`) an optimized order, and strictly preserved the "first objective first" prefix boundary (`fin_premier`).</li>
+<li>**Blueprint icons &amp; Dashboard**: reset the synchronous icon-paint budget on `IconesTypes.preparer()` (preventing owned copies from staying on the fallback icon after ESI load) and hardened the Dashboard PvE cache check.</li>
+<li>**Screen lifecycle safety**: added `winfo_exists()` / `TclError` guards when tabs close during async refreshes (`Jobs`, `Blueprints`, `Orders`, `Contracts`, `Wallet`, `Income`).</li>
+</ul>
+
+<details>
+<summary>The last 5 previous versions</summary>
+
+<p><strong>1.2.0</strong> — December 3, 2026</p>
 <ul>
 <li>**Unified Navigation › Intel &amp; Routes**:</li>
 <li>**Renamed `Area Watch` → `Intel`** (eye icon, automatic pre-loading of corporation bases on first launch), removed duplicate `ecran_intel`, and moved base management into `Corporation › Bases` (clean empty state for NPC corporation players).</li>
@@ -153,19 +182,11 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>**Mining**: **`Belt / Moon Survey Scanner`** (Raw vs Refined + Discord) and `ISK/h`; **Scout**: multi-line **`Probe Scanner`** paste; **PI**: `m³/day`, POCO tax and **`Copy hauling route`**; **Jobs**: `Active / Finished` filters and Windows job-completion notification.</li>
 <li>**Income**: per-character breakdown + `ISK/h`; **Wallet**: **`Export CSV`**; **Cartography**: 1-click links to `Intel` and `D-Scan`; **Notes**: `+1 h` / `Tomorrow DT` shortcuts; **Corporation**: **`Copy fleet ping`** (`Activities`), services/fuel calculator (`Structures`), `Unread` filter (`Forum`), double-click (`Members`).</li>
 <li>**Unified `Preferences…` window** (Appearance &amp; Languages, `F9`/`F8` Cockpit, Data &amp; &gt;30-day backup reminder).</li>
-</ul>
-
-<p align="center"><img src="assets/en/fixes.png" width="100%" alt="FIXES"></p>
-
-<ul>
 <li>**`Intel` &amp; `Routes` maps**: fixed left-clipped nodes and disappearing labels on zoom-out, disabled wormhole shortcuts (`Thera`/`Turnur`) by default in `Routes`, unified `(+x, -y)` orientation, smooth real-time progress during `1 month` scans (no longer stuck at `94%`).</li>
 <li>**Compact &amp; multi-monitor**: guaranteed `en_compact()` propagation on lazy tabs/sub-views, proper handling of negative-coordinate monitors, fixed `TclError` on dynamic banners in scrollable pages, unified dark context menus and removal of obsolete orphan screens (`What to do?`, `My ships`).</li>
 <li>**Skills, Remaps &amp; ESI**: cerebral accelerator stripping from ESI `/attributes/` (no more bases &gt; 99 or remaps suggesting already-active attributes), full **308/308 attribute implants** recognition (Genolution, High/Mid/Low-grade sets…), exact CCP SP formula `ceil(250 × rank × 32^((L-1)/2))`, `trainingStartSP` mid-level support, `lastTimedRespec` compliance, pre-2010 historical base validation (`Per &lt; 17`), 7-day default threshold for bonus remaps, skipping finished entries in active queue, ESI cross-check invalidating cancelled gamelog boosters, and frozen `.exe` paths (`chemins.ecrit`/`chemins.livre_ou_ecrit`) in `extraire`/`lieux`/`planifier`/`commun`.</li>
 <li>**Miscellaneous fixes**: ISO chronological sorting in `Mining › Journal`, double-ESI read guard in `Standings &amp; journal`, timezone fix in `Attribute Optimizer`, localized names in `Epic Arc`, explicit empty state in `Remaps` (tab always shown).</li>
 </ul>
-
-<details>
-<summary>The last 5 previous versions</summary>
 
 <p><strong>1.1.9</strong> — December 2, 2026</p>
 <ul>
@@ -233,15 +254,6 @@ Read EveMirage in one language and the game's items in another: <strong>two inde
 <li>Corporation journal: every arrival and departure in the corporation is recorded, whether the member uses EveMirage or not</li>
 <li>A new member appears on their real corporation join date</li>
 <li>New read-only ESI permission (member list): a window offers to reconnect your characters at first launch</li>
-</ul>
-
-<p><strong>1.1.5</strong> — November 10, 2026</p>
-<ul>
-<li>Corporation journal: a card under the killboard on Corporation › General (new members, departures, co-leaders, awarded badges) and a searchable history</li>
-<li>13 honorary distinctions, awarded by the corporation leader or a co-leader</li>
-<li>30 corporation tenure badges</li>
-<li>Member page redesigned: portrait, characters, badges</li>
-<li>Character logout: the security copy of the tokens is deleted at the next launch</li>
 </ul>
 </details>
 
